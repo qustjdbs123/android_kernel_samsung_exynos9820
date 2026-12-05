@@ -10,9 +10,9 @@ jobs:
       - name: Install Toolchain
         run: sudo apt-get update && sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 zip unzip wget clang-14 lld-14 llvm-14 && sudo ln -sf /usr/bin/clang-14 /usr/bin/clang && sudo ln -sf /usr/bin/ld.lld-14 /usr/bin/ld.lld && sudo ln -sf /usr/bin/llvm-ar-14 /usr/bin/llvm-ar && sudo ln -sf /usr/bin/llvm-nm-14 /usr/bin/llvm-nm && sudo ln -sf /usr/bin/llvm-objcopy-14 /usr/bin/llvm-objcopy && sudo ln -sf /usr/bin/llvm-objdump-14 /usr/bin/llvm-objdump && sudo ln -sf /usr/bin/llvm-strip-14 /usr/bin/llvm-strip
       - name: Compile Kernel
-        run: make O=out ARCH=arm64 exynos9820-beyond1lte_defconfig && make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 Image dtb.img dtbo.img
+        run: make O=out ARCH=arm64 exynos9820-beyond1lte_defconfig && make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 Image
       - name: Package AnyKernel3
-        run: git clone --depth=1 https://github.com && rm -rf AnyKernel3/.git AnyKernel3/README.md AnyKernel3/modules AnyKernel3/patch AnyKernel3/ramdisk && cp out/arch/arm64/boot/Image AnyKernel3/ && cp out/arch/arm64/boot/dtb.img AnyKernel3/ 2>/dev/null || true && cp out/arch/arm64/boot/dtbo.img AnyKernel3/ 2>/dev/null || true && sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh && sed -i 's!BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;!BLOCK=auto;!g' AnyKernel3/anykernel.sh && sed -i 's/IS_SLOT_DEVICE=0;/IS_SLOT_DEVICE=auto;/g' AnyKernel3/anykernel.sh && cd AnyKernel3 && zip -r9 ../S10-Bridge-Kernel.zip *
+        run: git clone --depth=1 https://github.com && rm -rf AnyKernel3/.git AnyKernel3/README.md AnyKernel3/modules AnyKernel3/patch AnyKernel3/ramdisk && cp out/arch/arm64/boot/Image AnyKernel3/ && sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh && sed -i 's!BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;!BLOCK=auto;!g' AnyKernel3/anykernel.sh && sed -i 's/IS_SLOT_DEVICE=0;/IS_SLOT_DEVICE=auto;/g' AnyKernel3/anykernel.sh && cd AnyKernel3 && zip -r9 ../S10-Bridge-Kernel.zip *
       - uses: actions/upload-artifact@v4
         with:
           name: S10-Bridge-Kernel
