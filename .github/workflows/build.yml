@@ -12,7 +12,7 @@ jobs:
       - name: Compile Kernel
         run: make O=out ARCH=arm64 exynos9820-beyond1lte_defconfig && make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 Image
       - name: Package AnyKernel3
-        run: git clone --depth=1 https://github.com && rm -rf AnyKernel3/.git AnyKernel3/README.md AnyKernel3/modules AnyKernel3/patch AnyKernel3/ramdisk && cp out/arch/arm64/boot/Image AnyKernel3/ && sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh && sed -i 's!BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;!BLOCK=auto;!g' AnyKernel3/anykernel.sh && sed -i 's/IS_SLOT_DEVICE=0;/IS_SLOT_DEVICE=auto;/g' AnyKernel3/anykernel.sh && cd AnyKernel3 && zip -r9 ../S10-Bridge-Kernel.zip *
+        run: REPO="osm0sis/AnyKernel3" && git clone --depth=1 "https://github.com{REPO}.git" && rm -rf AnyKernel3/.git AnyKernel3/README.md AnyKernel3/modules AnyKernel3/patch AnyKernel3/ramdisk && cp out/arch/arm64/boot/Image AnyKernel3/ && sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh && sed -i 's!BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;!BLOCK=auto;!g' AnyKernel3/anykernel.sh && sed -i 's/IS_SLOT_DEVICE=0;/IS_SLOT_DEVICE=auto;/g' AnyKernel3/anykernel.sh && cd AnyKernel3 && zip -r9 ../S10-Bridge-Kernel.zip *
       - uses: actions/upload-artifact@v4
         with:
           name: S10-Bridge-Kernel
