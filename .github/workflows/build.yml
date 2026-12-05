@@ -20,7 +20,7 @@ jobs:
       - name: Download Clang Toolchain
         run: |
           mkdir -p clang
-          wget -q https://googlesource.com -O clang.tar.gz
+          wget -q https://github.com -O clang.tar.gz
           tar -xzf clang.tar.gz -C clang
           rm clang.tar.gz
 
